@@ -1,0 +1,63 @@
+[gd_scene load_steps=11 format=3 uid="uid://b4k8h2xrgroit"]
+
+[ext_resource type="Script" uid="uid://0dlebua7fes5" path="res://scripts/game_2.gd" id="1_3sm6k"]
+[ext_resource type="Texture2D" uid="uid://wij3n7edq6bd" path="res://assets/Free Pixel Art Forest/Preview/Background.png" id="1_ce2la"]
+[ext_resource type="PackedScene" uid="uid://dr1kin4cn2rn4" path="res://scenes/player.tscn" id="2_jk67w"]
+[ext_resource type="PackedScene" uid="uid://d33jewmj7cmob" path="res://scenes/enemy.tscn" id="3_1oiof"]
+[ext_resource type="Texture2D" uid="uid://cx2dqfol0ab3r" path="res://assets/UI/under.png" id="6_so0bb"]
+[ext_resource type="Texture2D" uid="uid://r8xdssxqj1ij" path="res://assets/UI/over.png" id="7_c45dc"]
+[ext_resource type="Texture2D" uid="uid://bvdx4wemk2l5c" path="res://assets/UI/progressbar.png" id="8_b4gt0"]
+[ext_resource type="PackedScene" uid="uid://030w1ieiijqq" path="res://scenes/mobilecontrols.tscn" id="9_b4gt0"]
+[ext_resource type="Script" uid="uid://b8di3unigmcfd" path="res://scripts/texture_progress_bar.gd" id="9_c45dc"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_d8d51"]
+distance = -21.0
+
+[node name="game2" type="Node2D"]
+position = Vector2(99, 567)
+script = ExtResource("1_3sm6k")
+enemy_scene = ExtResource("3_1oiof")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_mirroring = Vector2(930, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+position = Vector2(581, 255)
+scale = Vector2(1.76616, 1)
+texture = ExtResource("1_ce2la")
+
+[node name="Player" parent="." instance=ExtResource("2_jk67w")]
+position = Vector2(19, -234)
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position = Vector2(56, -24)
+limit_left = 0
+limit_bottom = 633
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(37, -261)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-17, 284)
+shape = SubResource("WorldBoundaryShape2D_d8d51")
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("3_1oiof")]
+position = Vector2(-71.1912, -554.512)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="CanvasLayer"]
+offset_left = 472.0
+offset_top = 3.0
+offset_right = 771.0
+offset_bottom = 35.0
+value = 100.0
+nine_patch_stretch = true
+texture_under = ExtResource("6_so0bb")
+texture_over = ExtResource("7_c45dc")
+texture_progress = ExtResource("8_b4gt0")
+script = ExtResource("9_c45dc")
+
+[node name="Mobilecontrols" parent="." instance=ExtResource("9_b4gt0")]

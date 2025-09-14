@@ -1,0 +1,39 @@
+[gd_scene load_steps=3 format=3 uid="uid://030w1ieiijqq"]
+
+[ext_resource type="Texture2D" uid="uid://cysgfg10xpwx1" path="res://assets/mobile controls/arrow.png" id="1_5fa6u"]
+[ext_resource type="Texture2D" uid="uid://o4w2qkkjte0l" path="res://assets/mobile controls/hammer.png" id="2_oej3c"]
+
+[node name="Mobilecontrols" type="CanvasLayer"]
+
+[node name="left" type="TouchScreenButton" parent="."]
+position = Vector2(18, 496)
+scale = Vector2(2.40625, 2.40625)
+texture_normal = ExtResource("1_5fa6u")
+action = "move_left"
+
+[node name="right" type="TouchScreenButton" parent="."]
+position = Vector2(235, 573)
+rotation = -3.11341
+scale = Vector2(2.40625, 2.40625)
+texture_normal = ExtResource("1_5fa6u")
+action = "move_right"
+
+[node name="jump" type="TouchScreenButton" parent="."]
+position = Vector2(850, 505)
+rotation = -4.67891
+scale = Vector2(2.40625, 2.40625)
+texture_normal = ExtResource("1_5fa6u")
+action = "jump"
+
+[node name="attack1" type="TouchScreenButton" parent="."]
+position = Vector2(868, 415)
+scale = Vector2(2.40625, 2.375)
+texture_normal = ExtResource("2_oej3c")
+action = "attack"
+
+[node name="attack2" type="TouchScreenButton" parent="."]
+position = Vector2(1003, 472)
+rotation = -1.58085
+scale = Vector2(2.40625, 2.375)
+texture_normal = ExtResource("2_oej3c")
+action = "attack2"

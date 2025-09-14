@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://bndpqryd4qaqx"]
+
+[ext_resource type="AudioStream" uid="uid://5waiq56nbc7" path="res://music/Zambolino - Faster (freetouse.com).mp3" id="1_nbeep"]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer"]
+stream = ExtResource("1_nbeep")
+volume_db = -28.571
+autoplay = true
